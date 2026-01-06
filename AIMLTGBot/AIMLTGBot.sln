@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36616.10 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AIMLTGBot", "AIMLTGBot.csproj", "{36140B22-091C-4796-B31E-9ADD5E223675}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{36140B22-091C-4796-B31E-9ADD5E223675}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{36140B22-091C-4796-B31E-9ADD5E223675}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{36140B22-091C-4796-B31E-9ADD5E223675}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{36140B22-091C-4796-B31E-9ADD5E223675}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3DDA7D51-6D91-425B-BB9C-388A4EB20383}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="2.0">
+
+	<!-- Другие образы -->
+	<category>
+		<pattern>РАССКАЖИ О СТРЕЛКЕ ВПРАВО</pattern>
+		<template>
+			<think>
+				<set name="last_topic">стрелке вправо</set>
+			</think>
+			Стрелка вправо указывает направление движения вперед.
+		</template>
+	</category>
+
+	<category>
+		<pattern>РАССКАЖИ О КРУГЕ</pattern>
+		<template>
+			<think>
+				<set name="last_topic">круге</set>
+			</think>
+			Круг - геометрическая фигура без углов.
+		</template>
+	</category>
+
+	<category>
+		<pattern>РАССКАЖИ О КВАДРАТЕ</pattern>
+		<template>
+			<think>
+				<set name="last_topic">квадрате</set>
+			</think>
+			Квадрат - фигура с четырьмя равными сторонами.
+		</template>
+	</category>
+
+	<category>
+		<pattern>РАССКАЖИ О ТРЕУГОЛЬНИКЕ</pattern>
+		<template>
+			<think>
+				<set name="last_topic">треугольнике</set>
+			</think>
+			Треугольник - фигура с тремя сторонами.
+		</template>
+	</category>
+
+</aiml>

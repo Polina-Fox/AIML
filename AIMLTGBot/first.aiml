@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="2.0">
+
+	<!-- ==================== ПРИВЕТСТВИЯ ==================== -->
+	<category>
+		<pattern>ПРИВЕТ</pattern>
+		<template>
+			<random>
+				<li>Привет! Я бот для изучения распознавания образов. Как тебя зовут?</li>
+				<li>Здравствуй! Меня зовут HelpBot. А тебя?</li>
+				<li>Приветствую! Расскажи, как тебя зовут.</li>
+			</random>
+		</template>
+	</category>
+
+	<category>
+		<pattern>START</pattern>
+		<template>
+			<srai>ПРИВЕТ</srai>
+		</template>
+	</category>
+
+	<category>
+		<pattern>/START</pattern>
+		<template>
+			<srai>ПРИВЕТ</srai>
+		</template>
+	</category>
+
+	<category>
+		<pattern>HELLO</pattern>
+		<template>
+			<srai>ПРИВЕТ</srai>
+		</template>
+	</category>
+
+	<!-- ==================== ЗАПОМИНАНИЕ ИМЕНИ ==================== -->
+	<category>
+		<pattern>МЕНЯ ЗОВУТ *</pattern>
+		<template>
+			<think>
+				<set name="username">
+					<star/>
+				</set>
+			</think>
+			Очень приятно, <get name="username"/>! Рад познакомиться!
+			Теперь я буду обращаться к тебе по имени.
+			Чем могу помочь?
+		</template>
+	</category>
+
+	<category>
+		<pattern>Я *</pattern>
+		<template>
+			<srai>
+				МЕНЯ ЗОВУТ <star/>
+			</srai>
+		</template>
+	</category>
+
+	<category>
+		<pattern>* МЕНЯ ЗОВУТ *</pattern>
+		<template>
+			<think>
+				<set name="username">
+					<star index="2"/>
+				</set>
+			</think>
+			Привет, <get name="username"/>! Рад познакомиться!
+			Чем могу помочь?
+		</template>
+	</category>
+
+	<!-- ==================== ВОПРОС ОБ ИМЕНИ ПОЛЬЗОВАТЕЛЯ ==================== -->
+	<category>
+		<pattern>КАК МЕНЯ ЗОВУТ</pattern>
+		<template>
+			<condition name="username">
+				<li value="">Я еще не знаю твоего имени. Как тебя зовут?</li>
+				<li>
+					Тебя зовут <get name="username"/>!
+				</li>
+			</condition>
+		</template>
+	</category>
+
+	<!-- ==================== ОБРАЗЫ ДЛЯ РАСПОЗНАВАНИЯ ==================== -->
+	<category>
+		<pattern>КАКИЕ ОБРАЗЫ ТЫ РАСПОЗНАЕШЬ</pattern>
+		<template>
+			<think>
+				<set name="last_topic">распознавание образов</set>
+			</think>
+			Я изучаю распознавание следующих образов:
+			1. Кнопка Play
+			2. Стрелка вправо
+			3. Круг
+			4. Квадрат
+			5. Треугольник
+
+			Про какой образ рассказать подробнее?
+		</template>
+	</category>
+
+	<category>
+		<pattern>РАССКАЖИ О КНОПКЕ PLAY</pattern>
+		<template>
+			<think>
+				<set name="last_topic">кнопке Play</set>
+			</think>
+			Кнопка Play используется для запуска медиафайлов.
+			Обычно изображается в виде треугольника, направленного вправо.
+		</template>
+	</category>
+
+	<category>
+		<pattern>* ЧТО ЕЩЕ *</pattern>
+		<that>РАССКАЖИ О КНОПКЕ PLAY</that>
+		<template>
+			Василий Кандинский изучал влияние цвета и простейших форм на восприятие человека.
+			Согласно его теориям, треугольник (как производное от стрелки) символизирует движение.
+		</template>
+	</category>
+
+	<category>
+		<pattern>О ЧЕМ МЫ РАЗГОВАРИВАЕМ</pattern>
+		<template>
+			<condition name="last_topic">
+				<li value="">Мы еще ни о чем не разговаривали.</li>
+				<li>
+					Мы разговариваем о <get name="last_topic"/>.
+				</li>
+			</condition>
+		</template>
+	</category>
+
+	<!-- ==================== ПРОЩАНИЕ ==================== -->
+	<category>
+		<pattern>ПОКА</pattern>
+		<template>
+			<condition name="username">
+				<li value="">До свидания! Заходи еще!</li>
+				<li>
+					Пока, <get name="username"/>! Буду рад пообщаться снова!
+				</li>
+			</condition>
+		</template>
+	</category>
+
+	<!-- ==================== ДЕФОЛТНЫЙ ОТВЕТ ==================== -->
+	<category>
+		<pattern>*</pattern>
+		<template>
+			Я лучше всего разбираюсь в распознавании образов.
+			Спроси меня: "Какие образы ты распознаешь?" или "Расскажи о кнопке Play"
+		</template>
+	</category>
+
+</aiml>
